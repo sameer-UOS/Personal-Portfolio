@@ -1,8 +1,7 @@
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Home from "./Home";
 import About from "./About";
-import Education from "./Education";
 import Skills from "./Skills";
 import Projects from "./Projects";
 import ProjectDetails from "./ProjectDetails";
@@ -17,9 +16,9 @@ import AdminDashboard from "./admin/AdminDashboard";
 
 const homeData = {
   name: "Sameer Khan",
-  role: "Software Engineering Student",
+  role: "Software Engineering Student Building Real-World Web Applications",
   description:
-    "I'm a Software Engineering student learning JavaScript and React. I enjoy building small real-world projects to improve my frontend development skills.",
+    "I'm a Software Engineering student at the University of Swat. I build practical web applications with React and modern JavaScript, and I learn by shipping real projects — from interactive interfaces to database-backed apps with authentication and admin panels.",
   buttons: [
     { text: "View Projects", link: "/projects" },
     { text: "Contact Me", link: "/contact" },
@@ -37,7 +36,8 @@ function AppContent() {
       <Routes>
         <Route path="/" element={<Home homeData={homeData} />} />
         <Route path="/about" element={<About />} />
-        <Route path="/education" element={<Education />} />
+        {/* Education now lives on the About page; keep old links working */}
+        <Route path="/education" element={<Navigate to="/about" replace />} />
         <Route path="/skills" element={<Skills />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/:id" element={<ProjectDetails />} />

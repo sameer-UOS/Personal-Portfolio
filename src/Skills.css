@@ -320,3 +320,95 @@
   background: var(--gradient);
   box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
 }
+
+/* Grouped skill chips (no percentage bars) */
+.skills-group { margin-bottom: 42px; }
+.skills-group-title {
+  font-size: 21px;
+  font-weight: 750;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+.skill-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.skill-chip-card {
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.skill-chip-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: var(--shadow-glow);
+}
+.skill-chip-main {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.skill-chip-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px;
+  background: var(--violet-tint);
+  border: 1px solid rgba(139, 92, 246, 0.30);
+  border-radius: 11px;
+  color: var(--violet-light);
+  font-weight: 800;
+}
+.skill-chip-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.skill-chip-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.skill-used-in {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.skill-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.skill-chip {
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: var(--violet-tint);
+  border: 1px solid rgba(139, 92, 246, 0.30);
+  color: var(--violet-light);
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (max-width: 991px) {
+  .skill-chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 576px) {
+  .skill-chip-grid { grid-template-columns: 1fr; }
+}
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.skill-chip-img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}

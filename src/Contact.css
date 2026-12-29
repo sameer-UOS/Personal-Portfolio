@@ -318,3 +318,31 @@ textarea.form-input {
   border: 1px solid rgba(74, 222, 128, 0.35);
 }
 .contact-error { border: 1px solid rgba(248, 113, 113, 0.35); }
+
+/* Direct contact links */
+.contact-direct-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.contact-direct-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.10);
+  border: 1px solid rgba(139, 92, 246, 0.30);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: all 0.25s ease;
+}
+.contact-direct-link:hover {
+  color: var(--violet-light);
+  border-color: rgba(139, 92, 246, 0.65);
+  transform: translateX(3px);
+}

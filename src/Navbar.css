@@ -107,3 +107,14 @@
   .custom-navbar .nav-link.active::after { display: none; }
   .custom-navbar .nav-link.active { background: var(--violet-tint); }
 }
+
+/* GitHub icon link */
+.custom-navbar .nav-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.custom-navbar .nav-github-label { display: none; }
+@media (max-width: 991px) {
+  .custom-navbar .nav-github-label { display: inline; }
+}

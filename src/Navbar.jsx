@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { GitHubIcon } from "./SocialLinks";
+import { siteConfig } from "./siteConfig";
 import "./Navbar.css";
 
 function Navbar() {
@@ -9,12 +11,15 @@ function Navbar() {
   const navLinks = [
     { name: "Home", to: "/" },
     { name: "About", to: "/about" },
-    { name: "Education", to: "/education" },
-    { name: "Skills", to: "/skills" },
     { name: "Projects", to: "/projects" },
-    { name: "Github", to: "/github-projects" },
+    { name: "Skills", to: "/skills" },
     { name: "Contact", to: "/contact" },
   ];
+
+  const isActive = (to) =>
+    to === "/"
+      ? location.pathname === "/"
+      : location.pathname.startsWith(to);
 
   return (
     <nav className="navbar navbar-expand-lg custom-navbar">
@@ -48,14 +53,28 @@ function Navbar() {
                 <Link
                   to={link.to}
                   className={`nav-link ${
-                    location.pathname === link.to ? "active" : ""
+                    isActive(link.to) ? "active" : ""
                   }`}
+                  aria-current={isActive(link.to) ? "page" : undefined}
                   onClick={() => setMenuOpen(false)}
                 >
                   {link.name}
                 </Link>
               </li>
             ))}
+            <li className="nav-item">
+              <a
+                href={siteConfig.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nav-link nav-github-link"
+                aria-label="Sameer Khan on GitHub"
+                onClick={() => setMenuOpen(false)}
+              >
+                <GitHubIcon size={19} />
+                <span className="nav-github-label">GitHub</span>
+              </a>
+            </li>
           </ul>
         </div>
       </div>

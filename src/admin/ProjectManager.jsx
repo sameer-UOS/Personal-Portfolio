@@ -1,6 +1,10 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
+import ImageUploadField from "./ImageUploadField";
+import { uploadToBucket, deleteFromBucket } from "./storageUpload";
+
+const PROJECT_IMAGE_BUCKET = "project-images";
 
 const emptyForm = {
   title: "",
@@ -20,6 +24,15 @@ export default function ProjectManager() {
   const [messageType, setMessageType] = useState("success");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [imageFile, setImageFile] = useState(null);
+  const [imageRemoved, setImageRemoved] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(null);
+
+  function resetImageState() {
+    setImageFile(null);
+    setImageRemoved(false);
+    setUploadProgress(null);
+  }
 
   async function loadProjects() {
     const { data, error } = await supabase
@@ -54,39 +67,75 @@ export default function ProjectManager() {
     setSaving(true);
     setMessage("");
 
-    const project = {
-      title: form.title.trim(),
-      description: form.description.trim(),
-      category: form.category,
-      technologies: form.technologies
-        .split(",")
-        .map((item) => item.trim())
-        .filter(Boolean),
-      image_url: form.image_url.trim() || null,
-      project_url: form.project_url.trim() || null,
-      github_url: form.github_url.trim() || null,
-    };
+    const previousImageUrl = editingId
+      ? projects.find((item) => item.id === editingId)?.image_url || null
+      : null;
 
-    const result = editingId
-      ? await supabase
-          .from("projects")
-          .update(project)
-          .eq("id", editingId)
-      : await supabase.from("projects").insert(project);
+    let imageUrl = imageRemoved
+      ? null
+      : form.image_url.trim() || null;
+    let uploadedUrl = null;
 
-    setSaving(false);
+    try {
+      // Upload the new screenshot first; the old image is only
+      // deleted after the project saves successfully.
+      if (imageFile) {
+        setUploadProgress(0);
+        const uploaded = await uploadToBucket(
+          PROJECT_IMAGE_BUCKET,
+          imageFile,
+          setUploadProgress
+        );
+        uploadedUrl = uploaded.publicUrl;
+        imageUrl = uploadedUrl;
+      }
 
-    if (result.error) {
+      const project = {
+        title: form.title.trim(),
+        description: form.description.trim(),
+        category: form.category,
+        technologies: form.technologies
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean),
+        image_url: imageUrl,
+        project_url: form.project_url.trim() || null,
+        github_url: form.github_url.trim() || null,
+      };
+
+      const result = editingId
+        ? await supabase
+            .from("projects")
+            .update(project)
+            .eq("id", editingId)
+        : await supabase.from("projects").insert(project);
+
+      if (result.error) {
+        throw new Error(result.error.message);
+      }
+
+      // Save succeeded — now it is safe to clean up the old file.
+      if (previousImageUrl && previousImageUrl !== imageUrl) {
+        await deleteFromBucket(PROJECT_IMAGE_BUCKET, previousImageUrl);
+      }
+
+      setMessageType("success");
+      setMessage(editingId ? "Project updated successfully." : "Project added successfully.");
+      setForm(emptyForm);
+      setEditingId(null);
+      resetImageState();
+      await loadProjects();
+    } catch (err) {
+      // Avoid orphaned uploads if saving failed after uploading.
+      if (uploadedUrl) {
+        await deleteFromBucket(PROJECT_IMAGE_BUCKET, uploadedUrl);
+      }
       setMessageType("error");
-      setMessage(result.error.message);
-      return;
+      setMessage(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setSaving(false);
+      setUploadProgress(null);
     }
-
-    setMessageType("success");
-    setMessage(editingId ? "Project updated successfully." : "Project added successfully.");
-    setForm(emptyForm);
-    setEditingId(null);
-    await loadProjects();
   }
 
   function handleEdit(project) {
@@ -102,6 +151,7 @@ export default function ProjectManager() {
       project_url: project.project_url || "",
       github_url: project.github_url || "",
     });
+    resetImageState();
     setMessage("");
     document.getElementById("project-editor")?.scrollIntoView({
       behavior: "smooth",
@@ -112,6 +162,7 @@ export default function ProjectManager() {
   function cancelEdit() {
     setEditingId(null);
     setForm(emptyForm);
+    resetImageState();
     setMessage("");
   }
 
@@ -119,6 +170,8 @@ export default function ProjectManager() {
     if (!window.confirm("Are you sure you want to delete this project?")) {
       return;
     }
+
+    const projectToDelete = projects.find((item) => item.id === id);
 
     const { error } = await supabase
       .from("projects")
@@ -129,6 +182,13 @@ export default function ProjectManager() {
       setMessageType("error");
       setMessage(error.message);
       return;
+    }
+
+    if (projectToDelete?.image_url) {
+      await deleteFromBucket(
+        PROJECT_IMAGE_BUCKET,
+        projectToDelete.image_url
+      );
     }
 
     setMessageType("success");
@@ -216,15 +276,44 @@ export default function ProjectManager() {
             </div>
           </div>
 
+          <ImageUploadField
+            label="Project screenshot"
+            currentUrl={form.image_url}
+            file={imageFile}
+            selectedUrl={null}
+            removed={imageRemoved}
+            onFileChange={(chosen) => {
+              setImageFile(chosen);
+              setImageRemoved(false);
+            }}
+            onSelectUrl={() => {}}
+            onRemove={() => {
+              setImageFile(null);
+              setImageRemoved(true);
+              setForm((previous) => ({ ...previous, image_url: "" }));
+            }}
+            uploadProgress={uploadProgress}
+            accept="image/png,image/jpeg,image/webp"
+            types={["image/png", "image/jpeg", "image/webp"]}
+            maxSizeMB={5}
+            hint="Upload a real screenshot of this project (PNG, JPG or WebP, max 5 MB). It is uploaded when you save."
+            variant="wide"
+            disabled={saving}
+          />
+
           <div className="pm-field">
-            <label htmlFor="pm-image">Preview image URL <span>Optional</span></label>
+            <label htmlFor="pm-image">…or paste an image URL <span>Optional</span></label>
             <input
               id="pm-image"
               name="image_url"
               type="url"
               placeholder="https://example.com/image.png"
               value={form.image_url}
-              onChange={handleChange}
+              onChange={(e) => {
+                handleChange(e);
+                setImageFile(null);
+                setImageRemoved(false);
+              }}
             />
           </div>
 

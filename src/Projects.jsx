@@ -1,4 +1,5 @@
 import ProjectCard from './ProjectCard'
+import { Link } from 'react-router-dom';
 import { useState , useEffect} from 'react';
 import { supabase } from "./supabaseClient";
 import "./Projects.css";
@@ -10,7 +11,7 @@ function Projects() {
     const [selectedCategory, setSelectedCategory] = useState("All");
     
     useEffect(() => {
-        document.title = "Sameer | Projects";
+        document.title = "Sameer Khan | Projects";
 
         async function loadProjects() {
             const { data, error } = await supabase
@@ -52,7 +53,8 @@ function Projects() {
     
     return(
         <div className='projects'>
-            <h2 className='projects-title'>My Projects</h2>
+            <h1 className='projects-title'>My Projects</h1>
+            <p className="projects-intro">Real applications I have designed and built while learning software engineering. Every project below is presented equally — open one to see what it does, how it was built, and the code behind it.</p>
 
             <div className="project-filters">
                 {categories.map((category)=>(
@@ -76,10 +78,16 @@ function Projects() {
                         technologies={Array.isArray(project.technologies) ? project.technologies.join(", ") : (project.technologies || "")}
                         category={project.category || "Frontend"}
                         liveDemo={project.project_url}
+                        image={project.image_url}
                         github={project.github_url}
                     />
                 ))}
             </div>
+
+            <p className="projects-open-source">
+                Looking for more? Explore my public repositories on the{" "}
+                <Link to="/github-projects">Open Source</Link> page.
+            </p>
 
         </div>
     )

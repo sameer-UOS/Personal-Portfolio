@@ -1,4 +1,4 @@
-import { useState ,useMemo, useCallback } from "react";
+import { useState ,useMemo, useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import GitHubProjectCard from "./GitHubProjectCard";
 import useFetch from "./hooks/useFetch";
@@ -7,6 +7,10 @@ import "./GitHubProjects.css";
 function GitHubProjects() {
     const [searchTerm,setSearchTerm] = useState("");
     const navigate = useNavigate();
+
+    useEffect(() => {
+        document.title = "Sameer Khan | Open Source";
+    }, []);
 
     const {data:projects = [], loading, error} = useFetch("https://api.github.com/users/sameer-UOS/repos");
 
@@ -20,7 +24,8 @@ function GitHubProjects() {
 
     return (
         <div className="github-projects">
-            <h1 className="github-title">GitHub Projects</h1>
+            <h1 className="github-title">Open Source</h1>
+            <p className="github-intro">My public GitHub repositories, loaded live from the GitHub API. For curated project presentations with screenshots and details, visit the Projects page.</p>
 
             <input
               className="github-search"

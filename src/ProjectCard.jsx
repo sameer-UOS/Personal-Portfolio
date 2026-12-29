@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 function ProjectCard(props) {
@@ -9,7 +10,10 @@ function ProjectCard(props) {
     category,
     liveDemo,
     github,
+    image,
   } = props;
+
+  const [imageFailed, setImageFailed] = useState(false);
 
   const technologyList = Array.isArray(technologies)
     ? technologies
@@ -18,8 +22,30 @@ function ProjectCard(props) {
         .map((item) => item.trim())
         .filter(Boolean);
 
+  const showImage = image && !imageFailed;
+
   return (
     <article className="project-card">
+      <div className="project-card-media">
+        {showImage ? (
+          <img
+            src={image}
+            alt={`${title} project screenshot`}
+            className="project-card-image"
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <div
+            className="project-card-placeholder"
+            role="img"
+            aria-label={`${title} project preview`}
+          >
+            <span>{title ? title.charAt(0).toUpperCase() : "P"}</span>
+          </div>
+        )}
+      </div>
+
       <div className="project-card-header">
         <span className="project-category">{category}</span>
         <span className="project-card-number">
@@ -28,7 +54,7 @@ function ProjectCard(props) {
       </div>
 
       <div className="project-card-content">
-        <h2 className="project-title">{title}</h2>
+        <h3 className="project-title">{title}</h3>
 
         <p className="project-description">
           {description}

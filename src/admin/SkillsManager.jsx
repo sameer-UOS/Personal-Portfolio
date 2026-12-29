@@ -1,11 +1,17 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
+import ImageUploadField from "./ImageUploadField";
+import { uploadToBucket, deleteFromBucket } from "./storageUpload";
+import { resolveSkillIcon } from "../techIcons";
+
+const SKILL_ICON_BUCKET = "skill-icons";
 
 const emptyForm = {
   name: "",
   level: 50,
   category: "Frontend",
+  icon_url: "",
 };
 
 export default function SkillsManager() {
@@ -16,6 +22,19 @@ export default function SkillsManager() {
   const [messageType, setMessageType] = useState("success");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [iconFile, setIconFile] = useState(null);
+  const [iconSelectedUrl, setIconSelectedUrl] = useState(null);
+  const [iconRemoved, setIconRemoved] = useState(false);
+  const [iconTouched, setIconTouched] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(null);
+
+  function resetIconState() {
+    setIconFile(null);
+    setIconSelectedUrl(null);
+    setIconRemoved(false);
+    setIconTouched(false);
+    setUploadProgress(null);
+  }
 
   async function loadSkills() {
     const { data, error } = await supabase
@@ -53,37 +72,80 @@ export default function SkillsManager() {
     setSaving(true);
     setMessage("");
 
-    const skill = {
-      name: form.name.trim(),
-      level: Number(form.level),
-      category: form.category,
-    };
+    const previousIconUrl = editingId
+      ? skills.find((item) => item.id === editingId)?.icon_url || null
+      : null;
 
-    const result = editingId
-      ? await supabase
-          .from("skills")
-          .update(skill)
-          .eq("id", editingId)
-      : await supabase.from("skills").insert(skill);
+    let iconUrl = iconRemoved
+      ? null
+      : iconSelectedUrl || form.icon_url.trim() || null;
+    let uploadedUrl = null;
 
-    setSaving(false);
+    try {
+      if (iconFile) {
+        setUploadProgress(0);
+        const uploaded = await uploadToBucket(
+          SKILL_ICON_BUCKET,
+          iconFile,
+          setUploadProgress
+        );
+        uploadedUrl = uploaded.publicUrl;
+        iconUrl = uploadedUrl;
+      }
 
-    if (result.error) {
+      const skill = {
+        name: form.name.trim(),
+        level: Number(form.level),
+        category: form.category,
+      };
+      // Only send icon_url when the icon was changed or one is set,
+      // so skill saving keeps working even before the icon_url
+      // column migration (supabase-setup.sql) has been run.
+      if (iconTouched || iconUrl) {
+        skill.icon_url = iconUrl;
+      }
+
+      const result = editingId
+        ? await supabase
+            .from("skills")
+            .update(skill)
+            .eq("id", editingId)
+        : await supabase.from("skills").insert(skill);
+
+      if (result.error) {
+        if (/icon_url/i.test(result.error.message)) {
+          throw new Error(
+            "The skills table has no icon_url column yet. Run supabase-setup.sql in your Supabase SQL Editor, then save again."
+          );
+        }
+        throw new Error(result.error.message);
+      }
+
+      if (previousIconUrl && previousIconUrl !== iconUrl) {
+        await deleteFromBucket(SKILL_ICON_BUCKET, previousIconUrl);
+      }
+
+      setMessageType("success");
+      setMessage(
+        editingId
+          ? "Skill updated successfully."
+          : "Skill added successfully."
+      );
+
+      setForm(emptyForm);
+      setEditingId(null);
+      resetIconState();
+      await loadSkills();
+    } catch (err) {
+      if (uploadedUrl) {
+        await deleteFromBucket(SKILL_ICON_BUCKET, uploadedUrl);
+      }
       setMessageType("error");
-      setMessage(result.error.message);
-      return;
+      setMessage(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setSaving(false);
+      setUploadProgress(null);
     }
-
-    setMessageType("success");
-    setMessage(
-      editingId
-        ? "Skill updated successfully."
-        : "Skill added successfully."
-    );
-
-    setForm(emptyForm);
-    setEditingId(null);
-    await loadSkills();
   }
 
   function handleEdit(skill) {
@@ -92,7 +154,9 @@ export default function SkillsManager() {
       name: skill.name || "",
       level: Number(skill.level) || 0,
       category: skill.category || "Frontend",
+      icon_url: skill.icon_url || "",
     });
+    resetIconState();
     setMessage("");
 
     document.getElementById("skill-editor")?.scrollIntoView({
@@ -104,6 +168,7 @@ export default function SkillsManager() {
   function cancelEdit() {
     setEditingId(null);
     setForm(emptyForm);
+    resetIconState();
     setMessage("");
   }
 
@@ -111,6 +176,8 @@ export default function SkillsManager() {
     if (!window.confirm("Are you sure you want to delete this skill?")) {
       return;
     }
+
+    const skillToDelete = skills.find((item) => item.id === id);
 
     const { error } = await supabase
       .from("skills")
@@ -121,6 +188,10 @@ export default function SkillsManager() {
       setMessageType("error");
       setMessage(error.message);
       return;
+    }
+
+    if (skillToDelete?.icon_url) {
+      await deleteFromBucket(SKILL_ICON_BUCKET, skillToDelete.icon_url);
     }
 
     setMessageType("success");
@@ -206,6 +277,41 @@ export default function SkillsManager() {
             </div>
           </div>
 
+          <ImageUploadField
+            label="Skill icon"
+            currentUrl={form.icon_url}
+            file={iconFile}
+            selectedUrl={iconSelectedUrl}
+            removed={iconRemoved}
+            onFileChange={(chosen) => {
+              setIconFile(chosen);
+              setIconSelectedUrl(null);
+              setIconRemoved(false);
+              setIconTouched(true);
+            }}
+            onSelectUrl={(url) => {
+              setIconSelectedUrl(url);
+              setIconFile(null);
+              setIconRemoved(false);
+              setIconTouched(true);
+            }}
+            onRemove={() => {
+              setIconFile(null);
+              setIconSelectedUrl(null);
+              setIconRemoved(true);
+              setIconTouched(true);
+              setForm((previous) => ({ ...previous, icon_url: "" }));
+            }}
+            uploadProgress={uploadProgress}
+            accept="image/svg+xml,image/png,image/webp"
+            types={["image/svg+xml", "image/png", "image/webp"]}
+            maxSizeMB={1}
+            hint="Upload your own icon (SVG, PNG or WebP, max 1 MB) or pick an authentic technology logo. Saved when you submit."
+            variant="icon"
+            showLibrary
+            disabled={saving}
+          />
+
           <div className="sm-form-actions">
             <button
               className="sm-primary-button"
@@ -263,7 +369,17 @@ export default function SkillsManager() {
           {skills.map((skill) => (
             <article className="sm-skill-card" key={skill.id}>
               <div className="sm-skill-topline">
-                <span className="sm-skill-symbol">◇</span>
+                <span className="sm-skill-symbol">
+                  {resolveSkillIcon(skill) ? (
+                    <img
+                      src={resolveSkillIcon(skill)}
+                      alt=""
+                      loading="lazy"
+                    />
+                  ) : (
+                    "◇"
+                  )}
+                </span>
                 <span className="sm-category">
                   {skill.category || "Frontend"}
                 </span>

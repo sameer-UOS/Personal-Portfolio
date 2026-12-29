@@ -173,3 +173,6 @@
 .footer-bottom { border-top-color: rgba(196, 181, 253, 0.16); }
 .footer-back-top { color: var(--text-soft); }
 .footer-back-top:hover { color: var(--violet-light); }
+
+.footer-social-icons { margin-top: 20px; }
+.footer-built-with { color: var(--muted); }

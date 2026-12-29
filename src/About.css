@@ -251,3 +251,8 @@
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .currently-learning li::marker { color: var(--purple); }
+
+/* Education merged into About */
+.about-education { margin-bottom: 70px; }
+.about-education .education-card { width: 100%; }
+.about-goal { margin-top: 18px; }

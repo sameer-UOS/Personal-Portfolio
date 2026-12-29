@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 import FormField from "./FormField";
+import { MailIcon, GitHubIcon, LinkedInIcon } from "./SocialLinks";
+import { siteConfig } from "./siteConfig";
 import "./Contact.css";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpeyogk";
 
 function Contact() {
   useEffect(() => {
-    document.title = "Sameer | Contact";
+    document.title = "Sameer Khan | Contact";
   }, []);
 
   const [formData, setFormData] = useState({
@@ -114,15 +116,17 @@ function Contact() {
         <h1 className="contact-title">Let's Connect</h1>
 
         <p className="contact-description">
-          Have a question, suggestion, or just want to say hello?
-          I'd be happy to hear from you. Send me a message below.
+          I am interested in opportunities, collaboration, and
+          discussions about software development. Have a question,
+          a project idea, or feedback on my work? I'd be happy to
+          hear from you.
         </p>
       </div>
 
       <div className="contact-layout">
         <div className="contact-intro">
           <div className="contact-intro-icon">
-            ✉
+            <MailIcon size={24} />
           </div>
 
           <h2>Start a Conversation</h2>
@@ -132,9 +136,36 @@ function Contact() {
             discussing ideas, and learning about new opportunities.
           </p>
 
+          <div className="contact-direct-links">
+            {siteConfig.email && (
+              <a href={`mailto:${siteConfig.email}`} className="contact-direct-link">
+                <MailIcon size={18} />
+                <span>{siteConfig.email}</span>
+              </a>
+            )}
+            <a
+              href={siteConfig.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-direct-link"
+            >
+              <GitHubIcon size={18} />
+              <span>github.com/sameer-UOS</span>
+            </a>
+            <a
+              href={siteConfig.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-direct-link"
+            >
+              <LinkedInIcon size={18} />
+              <span>LinkedIn — Sameer Khan</span>
+            </a>
+          </div>
+
           <div className="contact-note">
             <span className="contact-note-dot"></span>
-            <span>Send me a message using the contact form.</span>
+            <span>Or send me a message using the contact form.</span>
           </div>
         </div>
 

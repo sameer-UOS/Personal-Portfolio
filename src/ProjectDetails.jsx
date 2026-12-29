@@ -11,13 +11,13 @@ function ProjectDetails() {
   const [nextProject, setNextProject] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [imageFailed, setImageFailed] = useState(false);
 
   useEffect(() => {
-    document.title = "Sameer | Project Details";
-
     async function loadProject() {
       setLoading(true);
       setError("");
+      setImageFailed(false);
 
       const { data, error } = await supabase
         .from("projects")
@@ -38,10 +38,12 @@ function ProjectDetails() {
         setProject(null);
         setPreviousProject(null);
         setNextProject(null);
+        document.title = "Sameer Khan | Project Not Found";
       } else {
         setProject(data[currentIndex]);
         setPreviousProject(data[currentIndex - 1] || null);
         setNextProject(data[currentIndex + 1] || null);
+        document.title = `Sameer Khan | ${data[currentIndex].title}`;
       }
 
       setLoading(false);
@@ -87,6 +89,8 @@ function ProjectDetails() {
         .map((item) => item.trim())
         .filter(Boolean);
 
+  const showImage = project.image_url && !imageFailed;
+
   return (
     <section className="project-detail-section">
       <div className="project-detail-page">
@@ -107,37 +111,54 @@ function ProjectDetails() {
           <span className="project-detail-category">
             {project.category || "Frontend"}
           </span>
+
+          {(project.project_url || project.github_url) && (
+            <div className="project-detail-actions">
+              {project.project_url && (
+                <a
+                  href={project.project_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-detail-live"
+                >
+                  Live Demo ↗
+                </a>
+              )}
+              {project.github_url && (
+                <a
+                  href={project.github_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-detail-code"
+                >
+                  View Code on GitHub ↗
+                </a>
+              )}
+            </div>
+          )}
         </div>
+
+        {showImage && (
+          <figure className="project-detail-preview">
+            <img
+              src={project.image_url}
+              alt={`${project.title} application screenshot`}
+              loading="lazy"
+              onError={() => setImageFailed(true)}
+            />
+          </figure>
+        )}
 
         <div className="project-detail-content">
 
           <div className="project-overview-card">
             <h2 className="project-overview-title">
-              Project Overview
+              About This Project
             </h2>
 
             <p className="project-details-description">
               {project.description}
             </p>
-          </div>
-
-          <div className="project-information-card">
-            <h2>Project Information</h2>
-
-            <div className="project-info-row">
-              <span>Category</span>
-              <strong>{project.category || "Frontend"}</strong>
-            </div>
-
-            <div className="project-info-row">
-              <span>Project ID</span>
-              <strong>#{project.id}</strong>
-            </div>
-
-            <div className="project-info-row">
-              <span>Total Technologies</span>
-              <strong>{technologies.length}</strong>
-            </div>
           </div>
 
           <div className="project-technology-card">

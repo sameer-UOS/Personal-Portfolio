@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import SkillCard from "./SkillCard";
 import { supabase } from "./supabaseClient";
+import { groupSkills } from "./skillGroups";
 import "./Skills.css";
 
 function Skills() {
   const [skills, setSkills] = useState([]);
-  const [selectSkill, setSelectSkill] = useState("All");
+  const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -13,15 +14,22 @@ function Skills() {
     document.title = "Sameer Khan | Skills";
 
     async function loadSkills() {
-      const { data, error } = await supabase
-        .from("skills")
-        .select("*")
-        .order("created_at", { ascending: false });
+      const [skillsResult, projectsResult] = await Promise.all([
+        supabase
+          .from("skills")
+          .select("*")
+          .order("created_at", { ascending: false }),
+        supabase.from("projects").select("title, technologies"),
+      ]);
 
-      if (error) {
-        setError(error.message);
+      if (skillsResult.error) {
+        setError(skillsResult.error.message);
       } else {
-        setSkills(data);
+        setSkills(skillsResult.data || []);
+      }
+
+      if (!projectsResult.error) {
+        setProjects(projectsResult.data || []);
       }
 
       setLoading(false);
@@ -30,20 +38,22 @@ function Skills() {
     loadSkills();
   }, []);
 
-  const filteredSkills =
-    selectSkill === "All"
-      ? skills
-      : skills.filter(
-          (skill) => skill.category === selectSkill
+  // Match each skill to the projects that actually use it,
+  // based on the technologies stored with each project.
+  function projectsUsing(skillName) {
+    const target = skillName.trim().toLowerCase();
+    return projects
+      .filter((project) => {
+        const technologies = Array.isArray(project.technologies)
+          ? project.technologies
+          : (project.technologies || "").split(",");
+        return technologies.some(
+          (technology) =>
+            technology.trim().toLowerCase() === target
         );
-
-  const skillCategories = [
-    "All",
-    "Frontend",
-    "Programming",
-    "Tools",
-    "Backend",
-  ];
+      })
+      .map((project) => project.title);
+  }
 
   if (loading) {
     return (
@@ -67,6 +77,8 @@ function Skills() {
     );
   }
 
+  const groupedSkills = groupSkills(skills);
+
   return (
     <section className="skills-section">
       <div className="container">
@@ -81,41 +93,33 @@ function Skills() {
           </h1>
 
           <p className="skills-description">
-            Technologies and tools I am learning and using
-            to build practical software projects.
+            Technologies and tools I am learning and using to build
+            practical software projects — grouped by area, and
+            linked to the projects where I actually use them.
           </p>
         </div>
 
-        <div className="skill-filters">
-          {skillCategories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setSelectSkill(category)}
-              className={`skill-filter ${
-                selectSkill === category ? "active" : ""
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-
-        <div className="skill-grid">
-          {filteredSkills.length === 0 ? (
-            <p className="skills-message">
-              No skills found in this category.
-            </p>
-          ) : (
-            filteredSkills.map((skill) => (
-              <SkillCard
-                key={skill.id}
-                name={skill.name}
-                category={skill.category}
-                level={skill.level}
-              />
-            ))
-          )}
-        </div>
+        {groupedSkills.length === 0 ? (
+          <p className="skills-message text-center">
+            No skills added yet.
+          </p>
+        ) : (
+          groupedSkills.map((group) => (
+            <div className="skills-group" key={group.key}>
+              <h2 className="skills-group-title">{group.label}</h2>
+              <div className="skill-chip-grid">
+                {group.skills.map((skill) => (
+                  <SkillCard
+                    key={skill.id}
+                    name={skill.name}
+                    iconUrl={skill.icon_url}
+                    usedIn={projectsUsing(skill.name)}
+                  />
+                ))}
+              </div>
+            </div>
+          ))
+        )}
 
       </div>
     </section>

@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import SocialLinks from "./SocialLinks";
+import { siteConfig } from "./siteConfig";
 import "./Footer.css";
 
 function Footer() {
@@ -19,6 +21,8 @@ function Footer() {
               <br />
               Learning by Building.
             </p>
+
+            <SocialLinks className="social-links footer-social-icons" />
           </div>
 
           <div className="footer-navigation">
@@ -27,8 +31,9 @@ function Footer() {
             <nav className="footer-links" aria-label="Footer navigation">
               <Link to="/">Home</Link>
               <Link to="/about">About</Link>
-              <Link to="/education">Education</Link>
               <Link to="/projects">Projects</Link>
+              <Link to="/skills">Skills</Link>
+              <Link to="/github-projects">Open Source</Link>
               <Link to="/contact">Contact</Link>
             </nav>
           </div>
@@ -38,7 +43,7 @@ function Footer() {
 
             <div className="footer-socials">
               <a
-                href="https://github.com/sameer-UOS"
+                href={siteConfig.github}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -46,12 +51,18 @@ function Footer() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/sameer-khan-2a5788403/"
+                href={siteConfig.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 LinkedIn ↗
               </a>
+
+              {siteConfig.email && (
+                <a href={`mailto:${siteConfig.email}`}>
+                  {siteConfig.email}
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -59,6 +70,9 @@ function Footer() {
         <div className="footer-bottom">
           <p className="footer-copyright">
             © {currentYear} Sameer Khan. All rights reserved.
+            <span className="footer-built-with">
+              {" "}Built with React, Supabase and Vercel.
+            </span>
           </p>
 
           <Link to="/" className="footer-back-top">

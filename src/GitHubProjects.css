@@ -286,3 +286,11 @@
   border-color: rgba(139, 92, 246, 0.6);
   color: var(--violet-light);
 }
+
+.github-intro {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  margin-top: 16px;
+}
