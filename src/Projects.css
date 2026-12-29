@@ -9,7 +9,7 @@
 /* Section heading */
 
 .projects-title {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 36px;
   font-weight: 750;
   margin-bottom: 12px;
@@ -21,7 +21,7 @@
   width: 55px;
   height: 4px;
   margin-top: 12px;
-  background: var(--color-accent);
+  background: var(--gradient);
   border-radius: 5px;
 }
 
@@ -36,9 +36,9 @@
 
 .project-filter {
   padding: 9px 19px;
-  border: 1px solid var(--color-border);
-  background: var(--color-white);
-  color: var(--color-text);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-soft);
   border-radius: 30px;
   font-size: 14px;
   font-weight: 600;
@@ -47,16 +47,16 @@
 }
 
 .project-filter:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--purple);
+  color: var(--violet-light);
   transform: translateY(-2px);
 }
 
 .project-filter.active {
-  background: var(--color-accent);
-  color: var(--color-white);
-  border-color: var(--color-accent);
-  box-shadow: 0 4px 12px rgba(22, 160, 133, 0.2);
+  background: var(--gradient);
+  color: var(--text);
+  border-color: var(--purple);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
 }
 
 /* Projects grid */
@@ -74,11 +74,11 @@
   display: flex;
   flex-direction: column;
   padding: 28px;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 5px 20px rgba(16, 42, 42, 0.05);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -89,7 +89,7 @@
   left: 0;
   width: 100%;
   height: 4px;
-  background: var(--color-accent);
+  background: var(--gradient);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s ease;
@@ -97,7 +97,7 @@
 
 .project-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 30px rgba(16, 42, 42, 0.10);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
 .project-card:hover::before {
@@ -117,16 +117,16 @@
 .project-category {
   width: fit-content;
   padding: 6px 13px;
-  background: var(--color-background);
-  color: var(--color-accent);
-  border: 1px solid var(--color-border);
+  background: var(--card-2);
+  color: var(--violet-light);
+  border: 1px solid var(--border);
   border-radius: 30px;
   font-size: 12px;
   font-weight: 700;
 }
 
 .project-card-number {
-  color: var(--color-muted);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -136,14 +136,14 @@
 /* Card content */
 
 .project-title {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 22px;
   font-weight: 700;
   margin-bottom: 12px;
 }
 
 .project-description {
-  color: var(--color-muted);
+  color: var(--muted);
   font-size: 15px;
   line-height: 1.8;
   margin-bottom: 22px;
@@ -160,9 +160,9 @@
 
 .technology-tag {
   padding: 6px 11px;
-  background: var(--color-background);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
+  background: var(--card-2);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
@@ -192,49 +192,49 @@
 }
 
 .project-live {
-  background: var(--color-accent);
-  color: var(--color-white);
-  border: 1px solid var(--color-accent);
+  background: var(--gradient);
+  color: var(--text);
+  border: 1px solid var(--purple);
 }
 
 .project-live:hover {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white);
+  background: var(--card-2);
+  border-color: var(--purple);
+  color: var(--text);
 }
 
 .project-code {
-  background: var(--color-primary);
-  color: var(--color-white);
-  border: 1px solid var(--color-primary);
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--purple);
 }
 
 .project-code:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-white);
+  background: var(--gradient);
+  border-color: var(--purple);
+  color: var(--text);
 }
 
 .project-details {
-  background: var(--color-white);
-  color: var(--color-primary);
-  border: 1px solid var(--color-border);
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
 }
 
 .project-details:hover {
-  background: var(--color-background);
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  background: var(--card-2);
+  border-color: var(--purple);
+  color: var(--violet-light);
 }
 
 /* Loading and error states */
 
 .projects-message {
   padding: 40px 20px;
-  color: var(--color-muted);
+  color: var(--muted);
   text-align: center;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 12px;
 }
 
@@ -276,4 +276,51 @@
   .project-details {
     width: 100%;
   }
+}
+
+/* ==========================================================
+   Premium Dark Purple polish (Trace-inspired)
+========================================================== */
+.projects-title::after { background: var(--gradient); }
+.project-filter { background: var(--card); color: var(--text-soft); }
+.project-filter:hover { border-color: rgba(139, 92, 246, 0.65); color: var(--violet-light); }
+.project-filter.active {
+  background: var(--gradient);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.38);
+}
+.project-card:hover {
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: var(--shadow-glow);
+}
+.project-category {
+  color: var(--violet-light);
+  background: var(--violet-tint);
+  border-color: rgba(139, 92, 246, 0.30);
+}
+.technology-tag { background: var(--card-2); color: var(--text-soft); }
+.project-live {
+  background: var(--gradient);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.32);
+}
+.project-live:hover {
+  background: var(--gradient);
+  border-color: transparent;
+  filter: brightness(1.14);
+  color: #ffffff;
+}
+.project-code { background: var(--card-2); border-color: var(--border); color: var(--text); }
+.project-code:hover {
+  background: var(--violet-tint);
+  border-color: rgba(139, 92, 246, 0.6);
+  color: var(--violet-light);
+}
+.project-details { background: transparent; color: var(--text-soft); }
+.project-details:hover {
+  background: var(--violet-tint);
+  border-color: rgba(139, 92, 246, 0.6);
+  color: var(--violet-light);
 }

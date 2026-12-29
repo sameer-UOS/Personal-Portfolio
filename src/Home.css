@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   padding: 90px 0;
-  background: var(--color-background);
+  background: var(--card-2);
   overflow: hidden;
 }
 
@@ -29,7 +29,7 @@
   z-index: 2;
   border-radius: 130px 130px 24px 24px;
   overflow: hidden;
-  border: 5px solid var(--color-white);
+  border: 5px solid var(--border);
   box-shadow: var(--shadow-soft);
 }
 
@@ -44,7 +44,7 @@
   position: absolute;
   width: 250px;
   height: 290px;
-  border: 3px solid var(--color-accent);
+  border: 3px solid var(--purple);
   border-radius: 130px 130px 24px 24px;
   top: 5px;
   left: 25px;
@@ -59,9 +59,9 @@
 
 .home-label {
   display: inline-block;
-  color: var(--color-accent);
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
+  color: var(--violet-light);
+  background: var(--card);
+  border: 1px solid var(--border);
   padding: 8px 15px;
   border-radius: 30px;
   font-size: 12px;
@@ -74,32 +74,32 @@
   font-size: clamp(38px, 5vw, 58px);
   font-weight: 800;
   letter-spacing: -2px;
-  color: var(--color-primary);
+  color: var(--text);
   margin-bottom: 12px;
 }
 
 .home-title span {
-  color: var(--color-accent);
+  color: var(--violet-light);
 }
 
 .home-role {
   font-size: 23px;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--text);
   margin-bottom: 20px;
 }
 
 .home-description {
   font-size: 17px;
   line-height: 1.9;
-  color: var(--color-muted);
+  color: var(--muted);
   margin-bottom: 12px;
 }
 
 .home-detail {
   font-size: 16px;
   line-height: 1.8;
-  color: var(--color-text);
+  color: var(--text-soft);
   margin-bottom: 12px;
 }
 
@@ -110,9 +110,9 @@
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  background: var(--color-white);
-  color: var(--color-accent);
-  border: 1px solid var(--color-border);
+  background: var(--card);
+  color: var(--violet-light);
+  border: 1px solid var(--border);
   border-radius: 30px;
   font-weight: 600;
   font-size: 13px;
@@ -122,9 +122,9 @@
 }
 
 .home-more-button:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-white);
+  background: var(--gradient);
+  border-color: var(--purple);
+  color: var(--text);
   transform: translateY(-1px);
 }
 
@@ -152,33 +152,33 @@
 
 /* Primary CTA ("View Projects") */
 .home-actions .home-button:first-child {
-  background: var(--color-accent);
-  color: var(--color-white);
-  border: 1px solid var(--color-accent);
-  box-shadow: 0 4px 14px rgba(22, 160, 133, 0.25);
+  background: var(--gradient);
+  color: var(--text);
+  border: 1px solid var(--purple);
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.25);
 }
 
 .home-actions .home-button:first-child:hover {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white);
+  background: var(--card-2);
+  border-color: var(--purple);
+  color: var(--text);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(16, 42, 42, 0.2);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
 }
 
 /* Secondary CTA ("Contact Me") */
 .home-actions .home-button:nth-child(2) {
-  background: var(--color-white);
-  color: var(--color-primary);
-  border: 1.5px solid var(--color-border);
+  background: var(--card);
+  color: var(--text);
+  border: 1.5px solid var(--border);
 }
 
 .home-actions .home-button:nth-child(2):hover {
-  background: var(--color-white);
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  background: var(--card);
+  border-color: var(--purple);
+  color: var(--text);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(16, 42, 42, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
 }
 
 .home-button span {
@@ -198,14 +198,14 @@
   align-items: center;
   gap: 9px;
   margin-top: 35px;
-  color: var(--color-muted);
+  color: var(--muted);
   font-size: 13px;
 }
 
 .home-status-dot {
   width: 9px;
   height: 9px;
-  background: var(--color-accent);
+  background: var(--gradient);
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -268,4 +268,68 @@
   .home-button {
     width: 100%;
   }
+}
+
+/* ==========================================================
+   Premium Dark Purple polish (Trace-inspired)
+========================================================== */
+.home-section {
+  background:
+    radial-gradient(760px 460px at 80% 18%, rgba(139, 92, 246, 0.20), transparent 62%),
+    radial-gradient(620px 400px at 8% 85%, rgba(168, 85, 247, 0.10), transparent 60%),
+    linear-gradient(180deg, rgba(16, 16, 25, 0.72), rgba(9, 9, 15, 0));
+}
+.home-label {
+  color: var(--violet-light);
+  background: var(--violet-tint);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+}
+.home-title { color: var(--text); }
+.home-title span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.home-role { color: var(--violet-light); }
+.home-image-frame {
+  border: 1px solid rgba(196, 181, 253, 0.40);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(139, 92, 246, 0.08), var(--shadow-glow);
+}
+.home-image-decoration { border-color: rgba(139, 92, 246, 0.55); }
+.home-more-button {
+  background: var(--violet-tint);
+  color: var(--violet-light);
+  border-color: rgba(139, 92, 246, 0.35);
+}
+.home-more-button:hover {
+  background: var(--gradient);
+  border-color: transparent;
+  color: #ffffff;
+}
+.home-actions .home-button:first-child {
+  background: var(--gradient);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+}
+.home-actions .home-button:first-child:hover {
+  background: var(--gradient);
+  border-color: transparent;
+  filter: brightness(1.14);
+  box-shadow: 0 12px 32px rgba(139, 92, 246, 0.45);
+}
+.home-actions .home-button:nth-child(2) {
+  background: rgba(23, 21, 34, 0.72);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.home-actions .home-button:nth-child(2):hover {
+  background: var(--card-2);
+  border-color: rgba(139, 92, 246, 0.6);
+  color: var(--text);
+}
+.home-status-dot {
+  background: var(--gradient);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.18);
 }

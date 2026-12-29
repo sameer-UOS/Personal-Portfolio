@@ -3,8 +3,8 @@
 .footer {
   margin-top: 70px;
   padding: 55px 5% 22px;
-  background: var(--color-primary);
-  border-top: 4px solid var(--color-accent);
+  background: var(--card-2);
+  border-top: 4px solid var(--purple);
 }
 
 .footer-content {
@@ -26,18 +26,18 @@
 .footer-brand {
   display: inline-block;
   margin-bottom: 15px;
-  color: var(--color-white);
+  color: var(--text);
   font-size: 25px;
   font-weight: 750;
   text-decoration: none;
 }
 
 .footer-brand span {
-  color: var(--color-accent);
+  color: var(--violet-light);
 }
 
 .footer-text {
-  color: #FFFFFF;
+  color: #F8FAFC;
   font-size: 14px;
   line-height: 1.9;
   margin: 0;
@@ -47,7 +47,7 @@
 
 .footer-navigation h3,
 .footer-social-section h3 {
-  color: var(--color-white);
+  color: var(--text);
   font-size: 16px;
   font-weight: 700;
   margin-bottom: 20px;
@@ -65,7 +65,7 @@
 
 .footer-links a,
 .footer-socials a {
-  color: #FFFFFF;
+  color: #F8FAFC;
   font-size: 14px;
   text-decoration: none;
   transition: color 0.25s ease, transform 0.25s ease;
@@ -73,7 +73,7 @@
 
 .footer-links a:hover,
 .footer-socials a:hover {
-  color: #D1FAE5;
+  color: var(--violet-light);
   transform: translateX(4px);
 }
 
@@ -86,18 +86,18 @@
   flex-wrap: wrap;
   gap: 15px;
   padding-top: 22px;
-  border-top: 1px solid rgba(209, 250, 229, 0.25);
+  border-top: 1px solid rgba(196, 181, 253, 0.25);
 }
 
 .footer-copyright {
   margin: 0;
-  color: #FFFFFF;
+  color: #F8FAFC;
   font-size: 13px;
   line-height: 1.6;
 }
 
 .footer-back-top {
-  color: #FFFFFF;
+  color: #F8FAFC;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -105,7 +105,7 @@
 }
 
 .footer-back-top:hover {
-  color: #D1FAE5;
+  color: var(--violet-light);
 }
 
 /* Responsive */
@@ -144,3 +144,32 @@
     align-items: flex-start;
   }
 }
+
+/* ==========================================================
+   Premium Dark Purple polish (Trace-inspired)
+========================================================== */
+.footer {
+  position: relative;
+  background: linear-gradient(180deg, #0b0a12, #07070c);
+  border-top: 1px solid var(--border);
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: 0; right: 0;
+  height: 2px;
+  background: var(--gradient);
+  opacity: 0.85;
+}
+.footer-brand span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.footer-text, .footer-copyright { color: var(--muted); }
+.footer-links a, .footer-socials a { color: var(--text-soft); }
+.footer-links a:hover, .footer-socials a:hover { color: var(--violet-light); }
+.footer-bottom { border-top-color: rgba(196, 181, 253, 0.16); }
+.footer-back-top { color: var(--text-soft); }
+.footer-back-top:hover { color: var(--violet-light); }

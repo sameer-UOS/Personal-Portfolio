@@ -4,7 +4,7 @@
   width: 100%;
   min-height: 85vh;
   padding: 90px 0;
-  background: var(--color-background);
+  background: var(--card-2);
 }
 
 /* ===== Header ===== */
@@ -19,28 +19,28 @@
   padding: 8px 15px;
   margin-bottom: 18px;
   border-radius: 30px;
-  background: var(--color-white);
-  color: var(--color-accent);
+  background: var(--card);
+  color: var(--violet-light);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.3px;
 }
 
 .education-header h1 {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: clamp(36px, 5vw, 50px);
   font-weight: 800;
   margin-bottom: 18px;
 }
 
 .education-header h1 span {
-  color: var(--color-accent);
+  color: var(--violet-light);
 }
 
 .education-description {
   max-width: 550px;
   margin: 0 auto;
-  color: var(--color-muted);
+  color: var(--muted);
   font-size: 16px;
   line-height: 1.8;
 }
@@ -54,8 +54,8 @@
   gap: 28px;
   padding: 38px;
   overflow: hidden;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -63,7 +63,7 @@
 
 .education-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(16, 42, 42, 0.12);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.36);
 }
 
 /* ===== Education Icon ===== */
@@ -76,13 +76,13 @@
   width: 75px;
   height: 75px;
   border-radius: var(--radius-md);
-  background: var(--color-background);
-  border: 1px solid var(--color-border);
+  background: var(--card-2);
+  border: 1px solid var(--border);
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
 .education-card:hover .education-icon {
-  border-color: var(--color-accent);
+  border-color: var(--purple);
   transform: scale(1.04);
 }
 
@@ -104,8 +104,8 @@
   padding: 7px 13px;
   margin-bottom: 20px;
   border-radius: 30px;
-  background: var(--color-background);
-  color: var(--color-accent);
+  background: var(--card-2);
+  color: var(--violet-light);
   font-size: 13px;
   font-weight: 700;
 }
@@ -114,19 +114,19 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-accent);
+  background: var(--gradient);
 }
 
 .education-details h2 {
   margin-bottom: 10px;
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 27px;
   font-weight: 800;
 }
 
 .education-details h3 {
   margin-bottom: 18px;
-  color: var(--color-accent);
+  color: var(--violet-light);
   font-size: 19px;
   font-weight: 600;
 }
@@ -137,19 +137,19 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 14px;
   font-weight: 700;
 }
 
 .education-divider {
-  color: var(--color-border);
+  color: var(--border);
 }
 
 .education-text {
   max-width: 600px;
   margin: 0;
-  color: var(--color-muted);
+  color: var(--muted);
   font-size: 15px;
   line-height: 1.9;
 }
@@ -184,4 +184,44 @@
     right: 15px;
     bottom: 5px;
   }
+}
+
+/* ==========================================================
+   Premium Dark Purple polish (Trace-inspired)
+========================================================== */
+.education-section {
+  background:
+    radial-gradient(800px 440px at 10% 0%, rgba(168, 85, 247, 0.12), transparent 60%),
+    linear-gradient(180deg, rgba(16, 16, 25, 0.65), rgba(9, 9, 15, 0));
+}
+.education-subtitle {
+  color: var(--violet-light);
+  background: var(--violet-tint);
+  border: 1px solid rgba(139, 92, 246, 0.32);
+}
+.education-header h1 span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.education-card {
+  background: linear-gradient(150deg, var(--card-2), var(--card));
+}
+.education-card:hover {
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: var(--shadow-glow);
+}
+.education-icon {
+  background: var(--violet-tint);
+  border-color: rgba(139, 92, 246, 0.35);
+}
+.education-status {
+  color: var(--violet-light);
+  background: var(--violet-tint);
+  border: 1px solid rgba(139, 92, 246, 0.30);
+}
+.education-status-dot {
+  background: var(--gradient);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.20);
 }

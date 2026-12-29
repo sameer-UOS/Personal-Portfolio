@@ -6,7 +6,7 @@
   width: 100%;
   min-height: 80vh;
   padding: 90px 0;
-  background: var(--color-background);
+  background: var(--card-2);
 }
 
 .skills-header {
@@ -19,27 +19,27 @@
   padding: 8px 16px;
   margin-bottom: 18px;
   border-radius: 30px;
-  background: var(--color-white);
-  color: var(--color-accent);
-  border: 1px solid var(--color-border);
+  background: var(--card);
+  color: var(--violet-light);
+  border: 1px solid var(--border);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
 
 .skills-header h1 {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 42px;
   font-weight: 800;
   margin-bottom: 15px;
 }
 
 .skills-header h1 span {
-  color: var(--color-accent);
+  color: var(--violet-light);
 }
 
 .skills-description {
-  color: var(--color-muted);
+  color: var(--muted);
   font-size: 16px;
   line-height: 1.8;
 }
@@ -58,9 +58,9 @@
 
 .skill-filter {
   padding: 10px 20px;
-  border: 1px solid var(--color-border);
-  background: var(--color-white);
-  color: var(--color-primary);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
   border-radius: 30px;
   font-size: 14px;
   font-weight: 600;
@@ -69,16 +69,16 @@
 }
 
 .skill-filter:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--purple);
+  color: var(--violet-light);
   transform: translateY(-2px);
 }
 
 .skill-filter.active {
-  background: var(--color-accent);
-  color: var(--color-white);
-  border-color: var(--color-accent);
-  box-shadow: 0 4px 12px rgba(22, 160, 133, 0.2);
+  background: var(--gradient);
+  color: var(--text);
+  border-color: var(--purple);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
 }
 
 /* ==============================
@@ -97,11 +97,11 @@
 
 .skill-card {
   position: relative;
-  background: var(--color-white);
+  background: var(--card);
   padding: 28px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border);
   border-radius: 18px;
-  box-shadow: 0 5px 20px rgba(16, 42, 42, 0.05);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
   overflow: hidden;
   transition: transform 0.3s ease,
               box-shadow 0.3s ease,
@@ -115,7 +115,7 @@
   left: 0;
   width: 100%;
   height: 4px;
-  background: var(--color-accent);
+  background: var(--gradient);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s ease;
@@ -123,8 +123,8 @@
 
 .skill-card:hover {
   transform: translateY(-6px);
-  border-color: var(--color-accent);
-  box-shadow: 0 12px 28px rgba(16, 42, 42, 0.10);
+  border-color: var(--purple);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
 }
 
 .skill-card:hover::before {
@@ -149,8 +149,8 @@
   align-items: center;
   justify-content: center;
   padding: 11px;
-  background: var(--color-background);
-  border: 1px solid var(--color-border);
+  background: var(--card-2);
+  border: 1px solid var(--border);
   border-radius: 14px;
   flex-shrink: 0;
 }
@@ -162,7 +162,7 @@
 }
 
 .skill-icon span {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 12px;
   font-weight: 700;
 }
@@ -170,8 +170,8 @@
 
 .skill-category {
   padding: 6px 12px;
-  background: var(--color-background);
-  color: var(--color-accent);
+  background: var(--card-2);
+  color: var(--violet-light);
   border-radius: 20px;
   font-size: 12px;
   font-weight: 700;
@@ -181,14 +181,14 @@
 /* Card content */
 
 .skill-card-content h2 {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 21px;
   font-weight: 750;
   margin-bottom: 6px;
 }
 
 .skill-card-content p {
-  color: var(--color-muted);
+  color: var(--muted);
   font-size: 13px;
   margin-bottom: 22px;
 }
@@ -201,11 +201,11 @@
   justify-content: space-between;
   margin-bottom: 10px;
   font-size: 13px;
-  color: var(--color-muted);
+  color: var(--muted);
 }
 
 .skill-progress-info strong {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 14px;
 }
 
@@ -214,14 +214,14 @@
 .progress-container {
   width: 100%;
   height: 9px;
-  background: var(--color-background);
+  background: var(--card-2);
   border-radius: 20px;
   overflow: hidden;
 }
 
 .progress-bar {
   height: 100%;
-  background: var(--color-accent);
+  background: var(--gradient);
   border-radius: 20px;
   transition: width 0.5s ease;
 }
@@ -233,12 +233,12 @@
 .skills-message,
 .skills-error {
   text-align: center;
-  color: var(--color-muted);
+  color: var(--muted);
   padding: 25px 0;
 }
 
 .skills-error {
-  color: #B45353;
+  color: #F87171;
 }
 
 /* ==============================
@@ -276,4 +276,47 @@
   .skills-description {
     font-size: 14px;
   }
+}
+
+/* ==========================================================
+   Premium Dark Purple polish (Trace-inspired)
+========================================================== */
+.skills-section {
+  background:
+    radial-gradient(820px 460px at 88% 0%, rgba(139, 92, 246, 0.13), transparent 60%),
+    linear-gradient(180deg, rgba(16, 16, 25, 0.65), rgba(9, 9, 15, 0));
+}
+.skills-subtitle {
+  color: var(--violet-light);
+  background: var(--violet-tint);
+  border-color: rgba(139, 92, 246, 0.32);
+}
+.skills-header h1 span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.skill-filter { background: var(--card); color: var(--text-soft); }
+.skill-filter:hover { border-color: rgba(139, 92, 246, 0.65); color: var(--violet-light); }
+.skill-filter.active {
+  background: var(--gradient);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.38);
+}
+.skill-card:hover {
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: var(--shadow-glow);
+}
+.skill-icon { background: var(--violet-tint); border-color: rgba(139, 92, 246, 0.30); }
+.skill-category {
+  color: var(--violet-light);
+  background: var(--violet-tint);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+}
+.progress-container { background: #262038; }
+.progress-bar {
+  background: var(--gradient);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
 }

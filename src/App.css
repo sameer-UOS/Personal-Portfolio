@@ -1,81 +1,58 @@
-/* ===== Global ===== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f7f8fa;
-  color: #222;
-  line-height: 1.6;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-button,
-input,
-textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-section,
-main,
-.page-container {
-  width: 90%;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-/* Ensure admin layout and full-width containers are not constrained by global rules */
-.admin-layout,
-.admin-main,
-.admin-main section,
-.login-page {
-  width: auto;
-  max-width: none;
-  margin: 0;
-}
-
-/* Narrowly scoped full-bleed overrides for public sections with backgrounds */
-section.home-section,
-section.about-section,
-section.skills-section,
-section.education-section,
-section.project-detail-section {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-}
-/* ===== Design System ===== */
+/* ==========================================================
+   Premium Dark Purple Design System
+   Inspired by the Trace dark violet identity, adapted for a
+   personal developer portfolio. Black/charcoal dominate;
+   purple is an accent. All pages + admin share these tokens.
+========================================================== */
 
 :root {
-  --color-primary: #102A2A;
-  --color-accent: #16A085;
-  --color-white: #FFFFFF;
-  --color-background: #D1FAE5;
-  --color-text: #34534B;
-  --color-muted: #647C73;
-  --color-border: #C8E5D8;
+  color-scheme: dark;
 
-  --font-primary: "Inter", Arial, sans-serif;
+  /* Core palette */
+  --bg: #09090f;
+  --bg-2: #101019;
+  --card: #171522;
+  --card-2: #1e1a2b;
+  --input-bg: #0d0c14;
+  --purple: #8b5cf6;
+  --violet: #a855f7;
+  --violet-light: #c4b5fd;
+  --text: #f8fafc;
+  --text-soft: #d4d4d8;
+  --muted: #a1a1aa;
+  --border: #30283f;
+  --gradient: linear-gradient(135deg, #8b5cf6, #a855f7);
+  --violet-tint: rgba(139, 92, 246, 0.12);
+  --violet-ring: rgba(139, 92, 246, 0.28);
 
-  --radius-sm: 8px;
+  /* Legacy token aliases (kept so older rules stay on-theme) */
+  --color-primary: var(--text);
+  --color-accent: var(--purple);
+  --color-white: var(--text);
+  --color-background: var(--bg-2);
+  --color-text: var(--text-soft);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --font-primary: "Inter", "Manrope", system-ui, -apple-system, Arial, sans-serif;
+
+  --radius-sm: 9px;
   --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-lg: 18px;
 
-  --shadow-soft: 0 8px 30px rgba(16, 42, 42, 0.08);
+  --shadow-soft: 0 10px 34px rgba(0, 0, 0, 0.38);
+  --shadow-glow: 0 12px 36px rgba(139, 92, 246, 0.22);
+
+  /* Bootstrap dark alignment */
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text-soft);
+  --bs-border-color: var(--border);
+  --bs-link-color: var(--violet-light);
+  --bs-link-hover-color: var(--text);
+  --bs-heading-color: var(--text);
 }
 
-/* ===== Global Reset ===== */
+/* ===== Global reset ===== */
 
 * {
   margin: 0;
@@ -89,10 +66,37 @@ html {
 
 body {
   font-family: var(--font-primary);
-  background-color: var(--color-white);
-  color: var(--color-text);
+  background-color: var(--bg);
+  /* Subtle violet ambience, Trace-style, kept restrained */
+  background-image:
+    radial-gradient(900px 480px at 85% -10%, rgba(139, 92, 246, 0.13), transparent 60%),
+    radial-gradient(760px 420px at -10% 30%, rgba(168, 85, 247, 0.07), transparent 60%);
+  background-attachment: fixed;
+  color: var(--text-soft);
   line-height: 1.6;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.45);
+  color: #ffffff;
+}
+
+/* Slim dark scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2540;
+  border-radius: 8px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--purple);
 }
 
 /* ===== Typography ===== */
@@ -103,26 +107,27 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--color-primary);
+  color: var(--text);
   font-weight: 700;
   line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 p {
-  color: var(--color-muted);
+  color: var(--muted);
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--violet-light);
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
 a:hover {
-  color: var(--color-primary);
+  color: var(--text);
 }
 
-/* ===== Form Elements ===== */
+/* ===== Form elements ===== */
 
 button,
 input,
@@ -135,47 +140,93 @@ button {
   cursor: pointer;
 }
 
-/* ===== Reusable Design Classes ===== */
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+/* ===== Layout containers (unchanged structure) ===== */
+
+section,
+main,
+.page-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Admin layout and full-width containers are not constrained */
+.admin-layout,
+.admin-main,
+.admin-main section,
+.login-page {
+  width: auto;
+  max-width: none;
+  margin: 0;
+}
+
+/* Full-bleed public sections with backgrounds */
+section.home-section,
+section.about-section,
+section.skills-section,
+section.education-section,
+section.project-detail-section {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* ===== Reusable design classes ===== */
 
 .section-padding {
   padding: 80px 0;
 }
 
 .section-background {
-  background-color: var(--color-background);
+  background-color: var(--bg-2);
 }
 
 .primary-button {
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  border: 1px solid var(--color-primary);
+  background: var(--gradient);
+  color: #ffffff;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   padding: 12px 24px;
-  transition: all 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .primary-button:hover {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
 }
 
 .custom-card {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-border);
+  background-color: var(--card);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-soft);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .custom-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 35px rgba(16, 42, 42, 0.12);
+  border-color: rgba(139, 92, 246, 0.55);
+  box-shadow: var(--shadow-glow);
 }
 
-/* ===== Responsive Spacing ===== */
+/* ===== Responsive spacing ===== */
 
 @media (max-width: 768px) {
   .section-padding {
     padding: 55px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

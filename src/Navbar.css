@@ -1,29 +1,29 @@
 /* ===== Navbar ===== */
 
 .custom-navbar {
-  background-color: var(--color-white);
+  background-color: var(--card);
   padding: 16px 0;
-  box-shadow: 0 3px 20px rgba(16, 42, 42, 0.06);
-  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 3px 20px rgba(0, 0, 0, 0.18);
+  border-bottom: 1px solid var(--border);
 }
 
 .navbar-brand {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 1.7rem;
   font-weight: 800;
   letter-spacing: -1px;
 }
 
 .navbar-brand span {
-  color: var(--color-accent);
+  color: var(--violet-light);
 }
 
 .navbar-brand:hover {
-  color: var(--color-primary);
+  color: var(--text);
 }
 
 .custom-navbar .nav-link {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 0.95rem;
   font-weight: 500;
   padding: 9px 13px !important;
@@ -32,7 +32,7 @@
 
 .custom-navbar .nav-link:hover,
 .custom-navbar .nav-link.active {
-  color: var(--color-accent);
+  color: var(--violet-light);
 }
 
 .custom-navbar .nav-link.active {
@@ -40,12 +40,12 @@
 }
 
 .custom-toggler {
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--border);
   padding: 7px 10px;
 }
 
 .custom-toggler:focus {
-  box-shadow: 0 0 0 3px rgba(22, 160, 133, 0.15);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
 }
 
 .custom-toggler .navbar-toggler-icon {
@@ -66,6 +66,44 @@
 
   .custom-navbar .nav-link {
     padding: 11px 5px !important;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--border);
   }
+}
+
+/* ==========================================================
+   Premium Dark Purple polish (Trace-inspired)
+========================================================== */
+.custom-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: rgba(9, 9, 15, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+.navbar-brand { color: var(--text); }
+.navbar-brand span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.navbar-brand:hover { color: var(--text); }
+.custom-navbar .nav-link { color: var(--text-soft); position: relative; border-radius: 8px; }
+.custom-navbar .nav-link:hover { color: var(--text); }
+.custom-navbar .nav-link.active { color: var(--violet-light); }
+.custom-navbar .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 13px; right: 13px; bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradient);
+}
+.custom-toggler { border-color: var(--border); background: var(--card); }
+.custom-toggler .navbar-toggler-icon { filter: invert(1) brightness(1.6); }
+@media (max-width: 991px) {
+  .custom-navbar .nav-link.active::after { display: none; }
+  .custom-navbar .nav-link.active { background: var(--violet-tint); }
 }

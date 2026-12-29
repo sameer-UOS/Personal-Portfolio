@@ -11,9 +11,9 @@
 .github-back-button {
   padding: 9px 15px;
   margin-bottom: 35px;
-  background: var(--color-background);
-  color: var(--color-primary);
-  border: 1px solid var(--color-border);
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
@@ -22,8 +22,8 @@
 }
 
 .github-back-button:hover {
-  background: var(--color-accent);
-  color: var(--color-white);
+  background: var(--gradient);
+  color: var(--text);
 }
 
 /* Header */
@@ -36,8 +36,8 @@
   display: inline-block;
   padding: 7px 12px;
   margin-bottom: 17px;
-  color: var(--color-accent);
-  background: var(--color-background);
+  color: var(--violet-light);
+  background: var(--card-2);
   border-radius: 20px;
   font-size: 12px;
   font-weight: 700;
@@ -46,7 +46,7 @@
 }
 
 .github-detail-title {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 38px;
   font-weight: 750;
   margin-bottom: 8px;
@@ -54,7 +54,7 @@
 }
 
 .github-detail-fullname {
-  color: var(--color-accent);
+  color: var(--violet-light);
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 20px;
@@ -63,7 +63,7 @@
 
 .github-detail-description {
   max-width: 750px;
-  color: var(--color-muted);
+  color: var(--muted);
   font-size: 16px;
   line-height: 1.8;
 }
@@ -73,14 +73,14 @@
 .github-detail-info {
   padding: 30px;
   margin-bottom: 30px;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 5px 20px rgba(16, 42, 42, 0.05);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
 }
 
 .github-detail-info h2 {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 21px;
   font-weight: 700;
   margin-bottom: 25px;
@@ -97,18 +97,18 @@
   flex-direction: column;
   gap: 9px;
   padding: 18px;
-  background: var(--color-background);
+  background: var(--card-2);
   border-radius: 10px;
   min-width: 0;
 }
 
 .github-stat-label {
-  color: var(--color-muted);
+  color: var(--muted);
   font-size: 13px;
 }
 
 .github-stat strong {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 15px;
   overflow-wrap: anywhere;
 }
@@ -120,9 +120,9 @@
   align-items: center;
   justify-content: center;
   padding: 12px 20px;
-  background: var(--color-accent);
-  color: var(--color-white);
-  border: 1px solid var(--color-accent);
+  background: var(--gradient);
+  color: var(--text);
+  border: 1px solid var(--purple);
   border-radius: 9px;
   font-size: 14px;
   font-weight: 600;
@@ -131,9 +131,9 @@
 }
 
 .github-detail-link:hover {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white);
+  background: var(--card-2);
+  border-color: var(--purple);
+  color: var(--text);
   transform: translateY(-2px);
 }
 
@@ -141,15 +141,15 @@
 
 .github-detail-message {
   padding: 30px;
-  color: var(--color-muted);
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 12px;
   text-align: center;
 }
 
 .github-detail-message h2 {
-  color: var(--color-primary);
+  color: var(--text);
   font-size: 22px;
   margin-bottom: 12px;
 }
@@ -190,4 +190,33 @@
   .github-detail-link {
     width: 100%;
   }
+}
+
+/* ==========================================================
+   Premium Dark Purple polish (Trace-inspired)
+========================================================== */
+.github-back-button { background: var(--card); color: var(--violet-light); }
+.github-back-button:hover { background: var(--gradient); color: #ffffff; border-color: transparent; }
+.github-detail-label {
+  color: var(--violet-light);
+  background: var(--violet-tint);
+  border: 1px solid rgba(139, 92, 246, 0.30);
+}
+.github-detail-info { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.github-detail-info:hover {
+  border-color: rgba(139, 92, 246, 0.5);
+  box-shadow: var(--shadow-glow);
+}
+.github-stat { background: var(--card-2); border: 1px solid var(--border); }
+.github-detail-link {
+  background: var(--gradient);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.35);
+}
+.github-detail-link:hover {
+  background: var(--gradient);
+  border-color: transparent;
+  filter: brightness(1.14);
+  color: #ffffff;
 }
